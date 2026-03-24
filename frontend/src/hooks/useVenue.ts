@@ -17,8 +17,14 @@ export function useVenue(url: string): UseVenueResult {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setError(null);
     fetch(url)
-      .then((r) => r.json() as Promise<Venue>)
+      .then(async (r) => {
+        if (!r.ok) {
+          throw new Error(`HTTP ${r.status} ${r.statusText}`);
+        }
+        return r.json() as Promise<Venue>;
+      })
       .then((data) => {
         if (cancelled) return;
         // Flatten seats for O(1) lookup and virtualisation
@@ -37,11 +43,14 @@ export function useVenue(url: string): UseVenueResult {
         }
         setVenue(data);
         setFlatSeats(flat);
+        setError(null);
         setLoading(false);
       })
       .catch((e: unknown) => {
         if (cancelled) return;
-        setError(String(e));
+        setVenue(null);
+        setFlatSeats([]);
+        setError(e instanceof Error ? e.message : String(e));
         setLoading(false);
       });
     return () => {

@@ -50,6 +50,8 @@ const SeatCircle = memo(function SeatCircle({
         outline: "none",
         transition: "fill 0.15s, r 0.1s",
       }}
+      onMouseDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
       onClick={() => {
         onFocus(seat);
         onSelect(seat);

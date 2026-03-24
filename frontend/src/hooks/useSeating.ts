@@ -34,6 +34,11 @@ export function useSeating(flatSeats: FlatSeat[]) {
   const [focusedSeat, setFocusedSeat] = useState<FlatSeat | null>(null);
   const hasReconciled = useRef(false);
 
+  // New venue data: run reconciliation again for persisted selection
+  useEffect(() => {
+    hasReconciled.current = false;
+  }, [validSeatIds]);
+
   // When venue loads, filter persisted IDs to only include seats that exist in current venue
   useEffect(() => {
     if (flatSeats.length === 0 || hasReconciled.current) return;
@@ -43,6 +48,13 @@ export function useSeating(flatSeats: FlatSeat[]) {
       return filtered.size === prev.size ? prev : filtered;
     });
   }, [flatSeats.length, validSeatIds]);
+
+  useEffect(() => {
+    setFocusedSeat((prev) => {
+      if (!prev) return null;
+      return flatSeats.find((s) => s.id === prev.id) ?? null;
+    });
+  }, [flatSeats]);
 
   // Persist selection
   useEffect(() => {
