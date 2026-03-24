@@ -1,4 +1,4 @@
-# Event Seating Map — React + TypeScript Take-Homee
+# Event Seating Map — React + TypeScript Take-Home
 
 An interactive seating map for large venues (15,000+ seats) built with React 18, TypeScript strict mode, and Vite.
 
